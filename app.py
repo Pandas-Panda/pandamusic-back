@@ -13,7 +13,6 @@ from routes.music        import music_bp
 from routes.user         import user_bp
 from routes.subscription import subscription_bp
 from routes.games        import games_bp
-from routes.stats        import stats_bp
 
 app = Flask(__name__)
 CORS(app, origins=[
@@ -37,7 +36,6 @@ app.register_blueprint(music_bp, url_prefix='/music')
 app.register_blueprint(user_bp)
 app.register_blueprint(subscription_bp)
 app.register_blueprint(games_bp)
-app.register_blueprint(stats_bp)
 
 # ─── Core Routes ─────────────────────────────────────────────────────
 @app.route('/ping', methods=['GET'])
