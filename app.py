@@ -43,22 +43,6 @@ def ping():
     # Lightweight — just keeps Render awake, no DB touch
     return jsonify({'status': 'alive'}), 200
 
-
-@app.route('/ping-db', methods=['GET'])
-def ping_db():
-    # Heavier — keeps Neon compute awake too
-    try:
-        conn = psycopg2.connect(DATABASE_URL, connect_timeout=10)
-        cur = conn.cursor()
-        cur.execute("SELECT 1")
-        cur.close()
-        conn.close()
-        return jsonify({'status': 'alive', 'database': 'alive'}), 200
-    except Exception as e:
-        print(f"Database ping failed: {e}", flush=True)
-        return jsonify({'status': 'alive', 'database': 'error'}), 200
-
-
 APP_CONFIG = {
     "min_version":    1,
     "force_update":   False,
