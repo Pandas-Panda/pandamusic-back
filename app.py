@@ -8,11 +8,10 @@ import psycopg2
 from config import DATABASE_URL
 
 from config import FIREBASE_CREDENTIALS_JSON
-from routes.auth         import auth_bp
-from routes.music        import music_bp
-from routes.user         import user_bp
-from routes.subscription import subscription_bp
-from routes.games        import games_bp
+from routes.auth  import auth_bp
+from routes.music import music_bp
+from routes.user  import user_bp
+from routes.games import games_bp
 
 app = Flask(__name__)
 CORS(app, origins=[
@@ -34,7 +33,6 @@ if FIREBASE_CREDENTIALS_JSON:
 app.register_blueprint(auth_bp)
 app.register_blueprint(music_bp, url_prefix='/music')
 app.register_blueprint(user_bp)
-app.register_blueprint(subscription_bp)
 app.register_blueprint(games_bp)
 
 # ─── Core Routes ─────────────────────────────────────────────────────
