@@ -4,7 +4,7 @@ from utils.magic_link_helper import generate_magic_token, send_magic_link, get_e
 from utils.jwt_helper import generate_access_token, generate_refresh_token, verify_token
 from utils.auth_middleware import require_jwt
 import bcrypt
-import uuid
+import uuid,re
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -22,8 +22,18 @@ def send_magic_link_route():
             return jsonify({'success': False, 'error': 'Email required'}), 400
         if not name:
             return jsonify({'success': False, 'error': 'Name required'}), 400
-        if not password or len(password) < 6:
-            return jsonify({'success': False, 'error': 'Password must be at least 6 characters'}), 400
+        if not password:
+            return jsonify({'success': False, 'error': 'Password required'}), 400
+        if len(password) < 8:
+            return jsonify({'success': False, 'error': 'Password must be at least 8 characters'}), 400
+        if not re.search(r'[A-Z]', password):
+            return jsonify({'success': False, 'error': 'Password must include at least one uppercase letter'}), 400
+        if not re.search(r'[a-z]', password):
+            return jsonify({'success': False, 'error': 'Password must include at least one lowercase letter'}), 400
+        if not re.search(r'[0-9]', password):
+            return jsonify({'success': False, 'error': 'Password must include at least one number'}), 400
+        if not re.search(r'[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\/~`;]', password):
+            return jsonify({'success': False, 'error': 'Password must include at least one special character'}), 400
 
         password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
