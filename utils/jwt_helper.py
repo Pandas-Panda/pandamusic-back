@@ -2,10 +2,11 @@ import jwt
 import datetime
 from config import JWT_SECRET, JWT_ACCESS_EXPIRY_HOURS, JWT_REFRESH_EXPIRY_DAYS
 
-def generate_access_token(user_id, email):
+def generate_access_token(user_id, email, session_id=None):
     payload = {
         'user_id': user_id,
         'email': email,
+        'session_id': session_id,
         'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=JWT_ACCESS_EXPIRY_HOURS),
         'type': 'access'
     }
