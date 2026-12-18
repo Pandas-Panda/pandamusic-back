@@ -42,9 +42,13 @@ def ping():
     return jsonify({'status': 'alive'}), 200
 
 APP_CONFIG = {
-    "min_version":    1,
-    "force_update":   False,
-    "update_message": "🐼 Welcome to PandaMusic v2!"
+    "min_build_number": 1,          # ← bump this on every release that should force-update
+    "latest_build_number": 1,       # ← bump this every release (even non-forced)
+    "changelog": [
+        "🐼 Welcome to PandaMusic!",
+    ],
+    "apk_url": "https://pandamusicforpandas.netlify.app/pandamusic.apk",
+    # (adjust the domain above to wherever the .apk actually sits on Netlify)
 }
 
 @app.route('/config', methods=['GET'])
