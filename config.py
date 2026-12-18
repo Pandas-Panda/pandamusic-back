@@ -13,7 +13,7 @@ JWT_ACCESS_EXPIRY_HOURS = 24 * 7      # 7 days
 JWT_REFRESH_EXPIRY_DAYS = 30
 
 # Magic Link
-MAGIC_LINK_EXPIRY_MINUTES = 15
+MAGIC_LINK_EXPIRY_MINUTES = 60*24  # 24 hours
 NETLIFY_VERIFY_URL = os.environ.get("NETLIFY_VERIFY_URL", "https://pandamusicforpandas.netlify.app/verify")
 
 # Brevo

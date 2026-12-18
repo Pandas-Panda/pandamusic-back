@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify, g
 from db.connection import get_db_conn
 from utils.magic_link_helper import generate_magic_token, send_magic_link, get_expiry
 from utils.jwt_helper import generate_access_token, generate_refresh_token, verify_token
+from datetime import datetime, timezone
 from utils.auth_middleware import require_jwt
 import bcrypt
 import uuid,re
@@ -43,6 +44,10 @@ def send_magic_link_route():
         conn = get_db_conn()
         cur  = conn.cursor()
 
+        cur.execute(
+            "DELETE FROM magic_links WHERE email = %s AND used = FALSE AND expires_at < %s",
+            (email, datetime.now(timezone.utc))
+        )
         cur.execute("UPDATE magic_links SET used = TRUE WHERE email = %s AND used = FALSE", (email,))
 
         cur.execute(
@@ -95,7 +100,11 @@ def verify_magic_link():
             expires_at = expires_at.replace(tzinfo=timezone.utc)
 
         if now > expires_at:
-            return jsonify({'success': False, 'error': 'Link expired'}), 400
+            # Link expired and was never verified — remove it entirely
+            # so no stale/incomplete signup data lingers.
+            cur.execute("DELETE FROM magic_links WHERE token = %s", (token,))
+            conn.commit()
+            return jsonify({'success': False, 'error': 'Link expired. Please sign up again.'}), 400
 
         # Mark link as used
         cur.execute("UPDATE magic_links SET used = TRUE WHERE token = %s", (token,))
