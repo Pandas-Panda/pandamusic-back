@@ -57,7 +57,7 @@ def send_magic_link_route():
         )
         conn.commit()
 
-        send_magic_link(email, token)
+        send_magic_link(email, token, name=name)
         return jsonify({'success': True, 'message': 'Magic link sent to your email'})
 
     except Exception as e:
